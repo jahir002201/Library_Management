@@ -82,7 +82,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'Library_Management.wsgi.application'
+WSGI_APPLICATION = 'Library_Management.wsgi.app'
 
 INTERNAL_IPS = [
     # ...
