@@ -5,25 +5,38 @@ from rest_framework.response import Response
 from .models import Author, Book, Member, BorrowRecord
 from .serializers import AuthorSerializer, BookSerializer, MemberSerializer, BorrowRecordSerializer
 from datetime import date
+from api.permissions import IsAdminOrReadOnly
+from rest_framework.permissions import IsAuthenticated
 
 class AuthorViewSet(ModelViewSet):
     queryset = Author.objects.all()
     serializer_class = AuthorSerializer
+    permission_classes = [IsAuthenticated]
 
 
 class BookViewSet(ModelViewSet):
+    """
+    Book Management API.
+
+    - Librarians can create, update, and delete books.
+    - Members can only view book, borrow records.
+    - Authentication is required for all actions.
+    """
     queryset = Book.objects.all()
     serializer_class = BookSerializer
+    permission_classes = [IsAuthenticated, IsAdminOrReadOnly]
 
 
 class MemberViewSet(ModelViewSet):
     queryset = Member.objects.all()
     serializer_class = MemberSerializer
+    permission_classes = [IsAuthenticated]
 
 
 class BorrowRecordViewSet(ModelViewSet):
     queryset = BorrowRecord.objects.all()
     serializer_class = BorrowRecordSerializer
+    permission_classes = [IsAuthenticated]
 
     @action(detail=False, methods=['post'])
     def borrow(self, request):

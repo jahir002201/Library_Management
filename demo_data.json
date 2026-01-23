@@ -1,0 +1,127 @@
+[
+  {
+    "model": "library.author",
+    "pk": 1,
+    "fields": {
+      "name": "Humayun Ahmed",
+      "biography": "Famous Bangladeshi author of novels and dramas."
+    }
+  },
+  {
+    "model": "library.author",
+    "pk": 2,
+    "fields": {
+      "name": "Sultana Firdousi",
+      "biography": "Writer known for short stories and children's books."
+    }
+  },
+  {
+    "model": "library.author",
+    "pk": 3,
+    "fields": {
+      "name": "Tahmima Anam",
+      "biography": "Bangladeshi-British novelist and writer."
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 1,
+    "fields": {
+      "title": "Nondito Noroke",
+      "author": 1,
+      "isbn": "9789845061478",
+      "category": "Fiction",
+      "availability": false
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 2,
+    "fields": {
+      "title": "Shonkhonil Karagar",
+      "author": 1,
+      "isbn": "9789845061508",
+      "category": "Fiction",
+      "availability": true
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 3,
+    "fields": {
+      "title": "Ei Shob Din Ratri",
+      "author": 2,
+      "isbn": "9789849333456",
+      "category": "Short Stories",
+      "availability": false
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 4,
+    "fields": {
+      "title": "A Golden Age",
+      "author": 3,
+      "isbn": "9780374173681",
+      "category": "Historical Fiction",
+      "availability": true
+    }
+  },
+  {
+    "model": "library.member",
+    "pk": 1,
+    "fields": {
+      "name": "Jahir Islam",
+      "email": "jahir@example.com",
+      "membership_date": "2026-01-24"
+    }
+  },
+  {
+    "model": "library.member",
+    "pk": 2,
+    "fields": {
+      "name": "Tania Rahman",
+      "email": "tania@example.com",
+      "membership_date": "2026-01-24"
+    }
+  },
+  {
+    "model": "library.member",
+    "pk": 3,
+    "fields": {
+      "name": "Rafiq Ahmed",
+      "email": "rafiq@example.com",
+      "membership_date": "2026-01-24"
+    }
+  },
+  {
+    "model": "library.borrowrecord",
+    "pk": 1,
+    "fields": {
+      "book": 1,
+      "member": 1,
+      "borrow_date": "2026-01-14",
+      "return_date": null
+    }
+  },
+  {
+    "model": "library.borrowrecord",
+    "pk": 2,
+    "fields": {
+      "book": 3,
+      "member": 2,
+      "borrow_date": "2026-01-21",
+      "return_date": null
+    }
+  },
+  {
+    "model": "library.borrowrecord",
+    "pk": 3,
+    "fields": {
+      "book": 2,
+      "member": 3,
+      "borrow_date": "2026-01-17",
+      "return_date": "2026-01-23"
+    }
+  }
+]
